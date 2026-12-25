@@ -47,6 +47,7 @@ export function AppShell() {
                     <button
                       key={tab.path}
                       onClick={() => navigate(tab.path)}
+                      aria-label={tab.label}
                       className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
                         isActive
                           ? "bg-primary text-primary-foreground"
@@ -65,6 +66,7 @@ export function AppShell() {
                 user ? (
                   <button
                     onClick={signOut}
+                    aria-label="Sign Out"
                     className="flex items-center gap-1.5 px-3 py-2 text-xs md:text-sm font-medium border border-border rounded-xl hover:bg-secondary transition-colors"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -76,7 +78,7 @@ export function AppShell() {
                     className="flex items-center gap-1.5 px-3 py-2 text-xs md:text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
                   >
                     <LogIn className="w-3.5 h-3.5" />
-                    <span className="hidden md:inline">Sign In</span>
+                    <span>Sign In</span>
                   </button>
                 )
               )}

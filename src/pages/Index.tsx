@@ -28,9 +28,15 @@ const Index = () => {
   const [menuMimeType, setMenuMimeType] = useState<string | undefined>();
   const [showDailyLog, setShowDailyLog] = useState(false);
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
   const handleImageUpload = async (file: File) => {
+    // The scan API rejects anonymous calls, so stop before the OCR and model download.
+    if (!authLoading && !user) {
+      toast({ title: "Sign in to scan", description: "Log in with Google, then upload your menu photo again.", variant: "destructive" });
+      return;
+    }
+
     setIsProcessing(true);
     setIsRefining(false);
     setShowDailyLog(false);
@@ -186,7 +192,14 @@ const Index = () => {
             </p>
           </div>
 
-          <MenuUploader onImageUpload={handleImageUpload} isProcessing={isProcessing} />
+          <div className="space-y-3">
+            <MenuUploader onImageUpload={handleImageUpload} isProcessing={isProcessing} />
+            {!authLoading && !user && (
+              <p className="text-sm text-center text-muted-foreground">
+                Scanning needs a free Google sign-in. Explore is open to everyone.
+              </p>
+            )}
+          </div>
 
           <div className="grid md:grid-cols-3 gap-4 md:gap-6 pt-4 md:pt-8">
             <div className="flex items-start gap-3 md:gap-4 p-4 md:p-5 rounded-2xl border border-border bg-card hover:border-primary/30 transition-colors">
