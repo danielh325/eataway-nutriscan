@@ -139,8 +139,8 @@ export async function clipVerifyDishPhoto(
 }
 
 /**
- * Pre-warm the CLIP models. Call once on app/page mount to hide the ~5-10s
- * first-load model download behind UX time.
+ * Pre-warm the CLIP models. Call when a scan starts to hide the ~5-10s
+ * first-load model download behind the menu analysis.
  */
 export function preloadClipModels() {
   // Fire and forget

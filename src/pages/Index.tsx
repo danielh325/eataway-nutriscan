@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { MenuUploader } from "@/components/MenuUploader";
 import { ResultsPanel } from "@/components/ResultsPanel";
 import { AnalysisSkeleton } from "@/components/LoadingSkeleton";
@@ -30,16 +30,12 @@ const Index = () => {
   const { toast } = useToast();
   const { user } = useAuth();
 
-  // Pre-warm the local CLIP model so the first scan doesn't pay the
-  // ~5-10s model-download cost.
-  useEffect(() => {
-    preloadClipModels();
-  }, []);
-
   const handleImageUpload = async (file: File) => {
     setIsProcessing(true);
     setIsRefining(false);
     setShowDailyLog(false);
+    // Start the 150 MB+ CLIP download here, not on page load: visitors who never scan shouldn't pay for it.
+    preloadClipModels();
 
     // Run client-side OCR in parallel with the AI analysis call so the
     // text is available to enrich the prompt without adding latency.
