@@ -16,7 +16,7 @@ const CUISINE_IMAGE_MAP: Record<string, string> = {
 
   // Cuisines
   "Japanese": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80",
-  "Korean": "https://images.unsplash.com/photo-1583224994076-ae3f8aaab0d7?w=800&q=80",
+  "Korean": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=800&q=80",
   "Western": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80",
   "Hawker": "https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=800&q=80",
   "Food Court": "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80",
